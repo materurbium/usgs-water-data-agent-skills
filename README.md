@@ -1,5 +1,3 @@
-<!-- DRAFT for Geoffrey: read every line, change anything that does not sound like you or is not true, then delete this comment before publishing. -->
-
 # USGS water data skills for AI agents
 
 **This is an unofficial personal project. It is not made, endorsed or supported by the U.S. Geological Survey (USGS) or any other organization. USGS data is subject to USGS's own terms. Provisional data can be revised.**

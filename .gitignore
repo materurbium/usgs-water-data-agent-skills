@@ -1,5 +1,20 @@
+# Python
 __pycache__/
 *.pyc
+.venv/
+venv/
+
+# keys and local settings
+.env
+.env.*
+*.pem
+*.key
+
+# model run output that could hold request details; keep out of the repo
 results/*-openai-*
 results/*-anthropic-*
-.env
+
+# editor and system files
+.DS_Store
+.idea/
+.vscode/
