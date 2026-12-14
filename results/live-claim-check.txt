@@ -1,0 +1,51 @@
+Live check run at 2026-12-14 01:29 UTC
+PASS  [usgs-find-monitoring-location] bare 8-digit number returns HTTP 200 with zero features; USGS- prefix works
+      bare=0 rows, prefixed=1 rows
+PASS  [usgs-find-monitoring-location] state_code=VA returns zero rows; state_code=51 and state_name=Virginia work
+      VA=0, 51=5, Virginia=5
+PASS  [usgs-find-monitoring-location] CQL LIKE is case-sensitive (uppercase matches, lowercase does not); ILIKE gives 400
+      upper=5 lower=0 ilike status=400 (Bad CQL text)
+PASS  [usgs-find-monitoring-location] default page size is 10; limit above 50000 gives 400 'Limit of 50000 exceeded'
+      default=10, 50001 -> 400 Limit of 50000 exceeded
+PASS  [usgs-find-monitoring-location] '%FOUR%MILE%' finds the FOURMILE RUN stations in Virginia
+      11 matches
+PASS  [usgs-find-monitoring-location] combined-metadata for Arlington County, 00060 instantaneous, lists only USGS-01652500 as active
+      active=['USGS-01652500'] of 1 series
+PASS  [usgs-find-monitoring-location] metadata 'end' can lag the true latest reading
+      end=2026-12-13 15:50:00+00:00 latest=2026-12-14 01:20:00+00:00
+PASS  [usgs-current-conditions] parameter codes 00060/00065/00010 are Discharge / Gage height / Temperature, water
+      {'00060': 'Discharge', '00065': 'Gage height', '00010': 'Temperature, water'}
+PASS  [usgs-current-conditions] latest-continuous value is a string, time is UTC, units are ft^3/s
+      {'value': '7740', 'time': '2026-12-14T00:50:00+00:00', 'unit_of_measure': 'ft^3/s', 'approval_status': 'Provisional'}
+PASS  [usgs-current-conditions] water temperature at 01646500 returns several rows (old retired sensors)
+      rows=5 years=['2019', '2019', '2019', '2019', '2026']
+PASS  [usgs-current-conditions] Rock Creek at Sherrill Drive (01648000) has a stale latest discharge (older than 7 days)
+      latest=2026-03-19 14:15:00+00:00
+PASS  [usgs-current-conditions] ISO durations (P7D, PT6H) in datetime return HTTP 400 on latest-continuous, continuous and daily
+      [('latest-continuous', 'P7D', 400), ('latest-continuous', 'PT6H', 400), ('continuous', 'P7D', 400), ('continuous', 'PT6H', 400), ('daily', 'P7D', 400), ('daily', 'PT6H', 400)]
+PASS  [usgs-current-conditions] open-ended explicit interval works; 5-minute spacing at 01646500
+      rows=65 median gap=5.0 min
+PASS  [usgs-current-conditions] continuous rejects windows longer than 1100 days
+      400 The requested time envelope is too large, the query must be limited to 1100 day(s) or less for this collection.
+PASS  [usgs-daily-history] daily mean discharge Nov 2026 at 01646500: 30 rows, one null on 2026-11-07, 29 values, min 1520, max 29600, mean about 4040.7
+      rows=30 nulls=['2026-11-07'] min=1520.0 max=29600.0 mean=4040.69
+PASS  [usgs-daily-history] Nov 2026 daily values are not all Provisional (check wording in the worked example)
+      approval_status counts: {'Provisional': 30}
+PASS  [usgs-daily-history] without sortby the order is not ascending by date
+      first three: ['2026-11-28', '2026-11-27', '2026-11-06']
+PASS  [usgs-daily-history] statistic 00001 for discharge at 01646500 returns zero rows; water temperature has 00001/00002/00003
+      discharge max rows=0, temp stats=['00001', '00002', '00003']
+PASS  [usgs-daily-history] a single date returns one row
+      rows=1
+PASS  [usgs-daily-history] default page is 10 rows; limit=50000 returns the whole 2020-2025 series (about 2,200 rows)
+      default=10, full=2192
+PASS  [usgs-annual-peaks] peaks: 96 discharge rows, 192 without parameter_code (00060 and 00065 mixed)
+      discharge=96 both=192
+PASS  [usgs-annual-peaks] sortby=-value&limit=1 returns 97600 (text sort), but the true max is 484000 on 1936-03-19
+      sorted gives 97600; true max 484000 on 1936-03-19
+PASS  [usgs-annual-peaks] water year 1943 peak is 447000 on 1942-10-17 (the second largest overall)
+      447000 on 1942-10-17; second largest=447000.0
+PASS  [usgs-annual-peaks] datetime is not supported on peaks (400)
+      400 datetime query not supported
+
+24 checks, 0 failed

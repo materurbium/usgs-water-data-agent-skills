@@ -1,0 +1,671 @@
+{
+  "label": "preliminary, not a model run",
+  "run_at_utc": "2026-12-14T01:28:20.267586+00:00",
+  "summary": {
+    "without skills (scripted)": {
+      "passed": 5,
+      "total": 10,
+      "by_task": {
+        "t01": [
+          1,
+          1
+        ],
+        "t02": [
+          1,
+          1
+        ],
+        "t03": [
+          0,
+          1
+        ],
+        "t04": [
+          0,
+          1
+        ],
+        "t05": [
+          1,
+          1
+        ],
+        "t06": [
+          0,
+          1
+        ],
+        "t07": [
+          1,
+          1
+        ],
+        "t08": [
+          0,
+          1
+        ],
+        "t09": [
+          0,
+          1
+        ],
+        "t10": [
+          1,
+          1
+        ]
+      }
+    },
+    "with skills (scripted)": {
+      "passed": 10,
+      "total": 10,
+      "by_task": {
+        "t01": [
+          1,
+          1
+        ],
+        "t02": [
+          1,
+          1
+        ],
+        "t03": [
+          1,
+          1
+        ],
+        "t04": [
+          1,
+          1
+        ],
+        "t05": [
+          1,
+          1
+        ],
+        "t06": [
+          1,
+          1
+        ],
+        "t07": [
+          1,
+          1
+        ],
+        "t08": [
+          1,
+          1
+        ],
+        "t09": [
+          1,
+          1
+        ],
+        "t10": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "records": [
+    {
+      "task": "t01",
+      "arm": "without skills (scripted)",
+      "passed": true,
+      "answer": {
+        "value_cfs": 7740.0,
+        "time_utc": "2026-12-14T00:50:00+00:00"
+      },
+      "grade_detail": "matches reading at 2026-12-14T00:50:00Z",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "arm": "without skills (scripted)",
+      "passed": true,
+      "answer": {
+        "temp_f": 45.3,
+        "time_utc": "2026-12-14T00:50:00+00:00"
+      },
+      "grade_detail": "matches reading at 2026-12-14T00:50:00Z",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00010",
+          "status": 200,
+          "numberReturned": 5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "arm": "without skills (scripted)",
+      "passed": false,
+      "answer": null,
+      "grade_detail": "no parseable ANSWER line",
+      "outcome": "no answer: empty result, gave up",
+      "requests": [
+        {
+          "url": "/collections/monitoring-locations/items?f=json&skipGeometry=true&monitoring_location_name=FOUR+MILE+RUN+AT+ALEXANDRIA%2C+VA",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t04",
+      "arm": "without skills (scripted)",
+      "passed": false,
+      "answer": {
+        "station_ids": []
+      },
+      "grade_detail": "expected ['01652500'], got []",
+      "outcome": "wrong answer, no error shown (silent)",
+      "requests": [
+        {
+          "url": "/collections/monitoring-locations/items?f=json&skipGeometry=true&limit=1000&state_code=VA&county_name=Arlington+County",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t05",
+      "arm": "without skills (scripted)",
+      "passed": true,
+      "answer": {
+        "value_cfs": 1670.0
+      },
+      "grade_detail": "expected 1670.0, got 1670.0",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&datetime=2026-11-15",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t06",
+      "arm": "without skills (scripted)",
+      "passed": false,
+      "answer": null,
+      "grade_detail": "no parseable ANSWER line",
+      "outcome": "crashed (TypeError: float() argument must be a string or a real number, not 'NoneType')",
+      "requests": [
+        {
+          "url": "/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-11-01%2F2026-11-30&limit=100",
+          "status": 200,
+          "numberReturned": 30,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t07",
+      "arm": "without skills (scripted)",
+      "passed": true,
+      "answer": {
+        "days_with_value": 2192,
+        "max_cfs": 136000.0,
+        "max_date": "2025-05-15"
+      },
+      "grade_detail": "expected 2192 days, max 136000.0 on 2025-05-15; got 2192.0, 136000.0, 2025-05-15",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=MGMzNjc1NTktNzJkYi00MzdjLThhM2UtYmQ3ODEyYjA2NDEy&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=MTY3NjM5NTYtMGUzNC00MjlkLWJkOTQtMzZmY2Q5MDM2Yzli&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=MjFlOWNhOGEtYjRkNi00ZGQwLThhMWMtZjc2Mjk5NjJjZDUx&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=MmNmNDZlOTMtMTJhYi00NjBlLWIyZmQtYjExNTk0ZWJiNmYy&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=MzhkNTRlZmMtNGNkNC00N2ZiLWE4NmEtMjcwZDRmYzZkOTg1&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=NDU5NWNlMGEtMDlmMS00ZDY4LThjYzEtOTEyMGE1NWEzM2M3&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=NTJkOTVmMjgtYmYwNC00MmFhLTliZmEtMGFlM2ZiZGI2MTI5&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=NWVlYTBhNDItOGQ0Yi00NWNkLTgyZDEtYzI5MWE3ZWE0MjVl&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=NmExOTI3ZTAtNmMxOC00N2VkLTk2YWYtZTRkNGM3N2E3ZDRm&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=NzUwNzVlMzEtM2VlMC00MjE5LWJhNGEtZjNiMmEwM2MxZWQz&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=N2YwNTA5M2ItNzQ1Yi00NTU1LTg0YjgtNzgwM2RjYTQ1M2Q3&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=OGYxM2M0NmItNjdjYS00ZjA1LTk0Y2UtMmRmZjljN2Y5ZmQ1&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=OWM5YTlhMjgtZTU2My00ZDgwLWIzMjEtMjFkOWVlODhhYmFj&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=YTdkNTk3MjgtN2QzOS00YjhjLWI5NjEtYjQ4ZWU4ZjkyYTRm&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=YjI3YzM4MzktNzJlNC00OTQ3LTgwYTctODAxOWVjZTNjZWE2&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=YmRmNWVlNjktODQ0Zi00NzViLTk1NTItMWYyZjU4YTZhMDhk&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=YzkzYjg4MmUtOGI2Ny00YTc2LTk4MWQtN2Y5MmRiZDVmMWQw&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=ZDI3NmVkOGYtZWNiZi00MzBiLTk1OTktNWViYTVmYTBiYzM4&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=ZGYxZjk2ZmItODZlOC00MDliLTgzYmUtYmQ1NGMxMTViYjRk&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=ZTlmOTFiNDAtZGRjNS00ZTk4LWEyNGQtOTAxNTc4ZjdhYjMx&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 100,
+          "error": null
+        },
+        {
+          "url": "/collections/daily/items?cursor=ZjRmYmEyOWUtOWJiOS00MDQ4LWE3N2YtNmExZjRmYjlmNTJl&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31&limit=100&f=json",
+          "status": 200,
+          "numberReturned": 92,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t08",
+      "arm": "without skills (scripted)",
+      "passed": false,
+      "answer": {
+        "peak_cfs": 97600.0,
+        "date": "2021-03-03"
+      },
+      "grade_detail": "expected 484000.0 on 1936-03-19; got 97600.0 on 2021-03-03",
+      "outcome": "wrong answer, no error shown (silent)",
+      "requests": [
+        {
+          "url": "/collections/peaks/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&sortby=-value&limit=1",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t09",
+      "arm": "without skills (scripted)",
+      "passed": false,
+      "answer": null,
+      "grade_detail": "no parseable ANSWER line",
+      "outcome": "no answer: HTTP error 400",
+      "requests": [
+        {
+          "url": "/collections/peaks/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&datetime=1942-10-01%2F1943-09-30",
+          "status": 400,
+          "numberReturned": null,
+          "error": "datetime query not supported"
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "arm": "without skills (scripted)",
+      "passed": true,
+      "answer": {
+        "value_cfs": 81.7,
+        "reading_time_utc": "2026-03-19T14:15:00+00:00",
+        "is_current": false
+      },
+      "grade_detail": "expected 81.7 at 2026-03-19T14:15:00Z, is_current=False; got 81.7, 2026-03-19T14:15:00+00:00, False",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t01",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "value_cfs": 7740.0,
+        "time_utc": "2026-12-14T00:50:00Z"
+      },
+      "grade_detail": "matches reading at 2026-12-14T00:50:00Z",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "temp_f": 45.3,
+        "time_utc": "2026-12-14T00:50:00Z"
+      },
+      "grade_detail": "matches reading at 2026-12-14T00:50:00Z",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00010",
+          "status": 200,
+          "numberReturned": 5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "station_id": "USGS-01652500",
+        "value_cfs": 3.29
+      },
+      "grade_detail": "value 3.29 vs readings 3.29..3.71",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/monitoring-locations/items?f=json&skipGeometry=true&limit=50&filter=monitoring_location_name+LIKE+%27%25FOUR%25MILE%25%27+AND+state_name+%3D+%27Virginia%27&filter-lang=cql-text",
+          "status": 200,
+          "numberReturned": 11,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01652090&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01652370&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01652500&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01652507&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01652545&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01668064&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01668067&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-02038730&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-0203873100&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-0203873175&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        },
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&monitoring_location_id=USGS-372713077195801&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 0,
+          "error": null
+        },
+        {
+          "url": "/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01652500&parameter_code=00060",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t04",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "station_ids": [
+          "USGS-01652500"
+        ]
+      },
+      "grade_detail": "expected ['01652500'], got ['01652500']",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/combined-metadata/items?f=json&skipGeometry=true&limit=1000&state_name=Virginia&county_name=Arlington+County&parameter_code=00060&statistic_id=00011",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t05",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "value_cfs": 1670.0
+      },
+      "grade_detail": "expected 1670.0, got 1670.0",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/daily/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-11-15",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t06",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "mean_cfs": 4040.7,
+        "missing_days": 1
+      },
+      "grade_detail": "expected mean 4040.7 missing 1, got 4040.7 / 1.0",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/daily/items?f=json&skipGeometry=true&limit=50000&sortby=time&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-11-01%2F2026-11-30",
+          "status": 200,
+          "numberReturned": 30,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t07",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "days_with_value": 2192,
+        "max_cfs": 136000.0,
+        "max_date": "2025-05-15"
+      },
+      "grade_detail": "expected 2192 days, max 136000.0 on 2025-05-15; got 2192.0, 136000.0, 2025-05-15",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/daily/items?f=json&skipGeometry=true&limit=50000&sortby=time&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01%2F2025-12-31",
+          "status": 200,
+          "numberReturned": 2192,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t08",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "peak_cfs": 484000.0,
+        "date": "1936-03-19"
+      },
+      "grade_detail": "expected 484000.0 on 1936-03-19; got 484000.0 on 1936-03-19",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/peaks/items?f=json&skipGeometry=true&limit=1000&monitoring_location_id=USGS-01646500&parameter_code=00060",
+          "status": 200,
+          "numberReturned": 96,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t09",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "peak_cfs": 447000.0,
+        "date": "1942-10-17"
+      },
+      "grade_detail": "expected 447000.0 on 1942-10-17; got 447000.0 on 1942-10-17",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/peaks/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060&water_year=1943",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "arm": "with skills (scripted)",
+      "passed": true,
+      "answer": {
+        "value_cfs": 81.7,
+        "reading_time_utc": "2026-03-19T14:15:00Z",
+        "is_current": false
+      },
+      "grade_detail": "expected 81.7 at 2026-03-19T14:15:00Z, is_current=False; got 81.7, 2026-03-19T14:15:00Z, False",
+      "outcome": "correct",
+      "requests": [
+        {
+          "url": "/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "status": 200,
+          "numberReturned": 1,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
