@@ -6,6 +6,47 @@ I wrote four short skills that teach an AI agent how to use the USGS Water Data 
 
 I built this to show how I work: write instructions an agent can follow, then prove with a test that they help. I used an AI assistant to do a lot of the typing, the live API calls and the test code. I reviewed it and I can explain each choice.
 
+## Why I built this this way (thought process & trade-offs)
+
+### Why small skill files instead of one giant system prompt
+
+The usual first idea for teaching an agent an API is to paste all the instructions into one long system prompt, the standing instructions the model reads before every question. That works for a small job, but it has problems once the API has several kinds of questions:
+
+- **Everything is loaded every time.** A question about today's river height would carry the rules for flood peaks, daily history and finding stations too. That costs room and makes it easier for the one rule that matters to get lost among the rest.
+- **It is hard to review.** One long block of mixed instructions is hard to read, hard to fix, and hard to see what changed.
+- **Nothing says when a rule applies.** In a wall of text, the agent has to guess which part is relevant to the question in front of it.
+
+So I split the knowledge into four short Markdown files, one job each. Each one starts with a name and a one-line description that says what it covers and when to use it. In the test, the agent sees only those names and descriptions at first, and opens a full skill with `read_skill` when it needs it. That way it reads the instructions for the job at hand, in plain words a person can read too, and each skill points to the one to use for the step before it.
+
+### Why I wrote and structured the skills by hand
+
+I decided the content and structure of every skill, drawing on the official USGS docs and from live calls I made on December 13, 2026. I could have pointed an agent at the API's machine-readable description or its docs and let it work things out. I chose to write them by hand for three reasons:
+
+- **The mistakes are the point.** A list of endpoints tells an agent what it *can* call. It does not tell it what quietly goes wrong, like a station number without the `USGS-` prefix returning "200 OK" with no rows. Those lessons come from trying calls and watching what happens, and someone has to write them down.
+- **Every line is readable and can be checked.** Each skill is a plain text file, so I can read exactly what the agent is told, when it is told to use it, and what it is told not to do. Because they are text files, Git shows every change, who made it and why, and an old version can be brought back.
+- **I can find out when they go stale.** `python -m harness.verify_claims` reruns the live checks behind every claim in the skills. If the API changes, the check fails and names the skill to fix.
+
+This follows how I like to work: build it by hand first so I understand it, then decide whether a service or tool should take it over.
+
+### When a managed platform or an automatic tool list is convenient, and the trade-offs
+
+There are good reasons to use something more managed, and I would not argue against it in every case:
+
+- **A managed agent platform** (a hosted service that stores an agent's tools and instructions for you) gives one central place to keep them, controls who can see or change them, and makes it easy to share them across many agents and teams.
+- **An automatic tool catalog** built from an API's machine-readable description (often called an OpenAPI spec, a file that lists every endpoint and parameter) stays in step when the API adds or renames things, without anyone editing files by hand. For a large API with hundreds of endpoints, writing that by hand would not be realistic.
+
+The trade-off is between control and upkeep:
+
+| | Hand-written skills (this project) | Managed platform or automatic tool list |
+|---|---|---|
+| Clarity | Every instruction is plain text a person can read and question. | Convenient, but the instructions may sit behind a service's settings or be generated in a form nobody reads closely. |
+| Portability | Plain Markdown files that work with any agent that can read a file. | Often tied to that platform or tool format. |
+| Editorial control | I choose every word, including the warnings about silent mistakes. | Generated lists describe endpoints well, but usually do not explain the mistakes an agent makes. |
+| Upkeep | I have to notice and fix changes myself (the live claim check helps). | Can re-sync from the API description automatically. |
+| Team governance | Git history and review are enough for one person or a small group. | Better for large teams that need access control and one shared source. |
+
+My view: for a small, focused set of skills where the value is knowing the traps, hand-written files give the clearest result. If a team needed to run many agents against many large APIs, with shared access and frequent changes, a managed platform or an automatic catalog would be worth it, and I would still want the written warnings about mistakes kept somewhere a person can read and review.
+
 ## Status
 
 - The skills and the test harness are done and the harness has unit tests that pass.
