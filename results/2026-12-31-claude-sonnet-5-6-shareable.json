@@ -1,0 +1,1715 @@
+{
+  "note": "Shareable copy of the December 31, 2026 test results. Contains per-run scores, token usage, skill reads, USGS request URLs and response status codes. Model answers and response bodies are omitted.",
+  "model": "claude-sonnet-5-6",
+  "date_utc": "2026-12-31",
+  "runs_per_task": 3,
+  "input_cost_usd_per_million_tokens": 3,
+  "output_cost_usd_per_million_tokens": 15,
+  "summary": {
+    "without": {
+      "passed": 30,
+      "total": 30,
+      "usgs_api_calls": 82,
+      "input_tokens": 780053,
+      "output_tokens": 21411,
+      "estimated_cost_usd": 2.661324
+    },
+    "with": {
+      "passed": 30,
+      "total": 30,
+      "usgs_api_calls": 49,
+      "input_tokens": 539018,
+      "output_tokens": 17193,
+      "estimated_cost_usd": 1.874949
+    }
+  },
+  "records": [
+    {
+      "task": "t01",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 2406,
+        "output_tokens": 249,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t01",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 2406,
+        "output_tokens": 258,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t01",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 2406,
+        "output_tokens": 255,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_id=USGS-01646500&parameter_code=00060&f=json",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 3375,
+        "output_tokens": 319,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00010",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 3375,
+        "output_tokens": 308,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00010",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 3375,
+        "output_tokens": 314,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00010",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 10865,
+        "output_tokens": 608,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&state_name=Virginia&filter=monitoring_location_name%20LIKE%20%27%25FOUR%20MILE%25%27&filter-lang=cql-text&limit=50",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&id=USGS-01652500",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01652500",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 8433,
+        "output_tokens": 625,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&state_name=Virginia&filter=monitoring_location_name%20LIKE%20%27%25FOUR%20MILE%20RUN%25%27&filter-lang=cql-text&limit=50&skipGeometry=true",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&id=USGS-01652500&skipGeometry=true",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01652500&skipGeometry=true",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 8416,
+        "output_tokens": 625,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&state_name=Virginia&filter=monitoring_location_name%20LIKE%20%27%25FOUR%20MILE%20RUN%25%27&filter-lang=cql-text&limit=50&skipGeometry=true",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&id=USGS-01652500&skipGeometry=true",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01652500&skipGeometry=true",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t04",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 12169,
+        "output_tokens": 1056,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&state_name=Virginia&county_name=Arlington%20County&limit=1000&skipGeometry=true&properties=monitoring_location_name,site_type,agency_code",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?f=json&monitoring_location_id=USGS-01646580,USGS-01646750,USGS-01646755,USGS-01646850,USGS-01647500,USGS-01652370,USGS-01652400,USGS-01652430,USGS-01652470,USGS-01652500,USGS-01652507,USGS-01652525&limit=1000&skipGeometry=true&properties=monitoring_location_id,parameter_code,computation_identifier,begin,end",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/field-measurements/items?f=json&monitoring_location_id=USGS-01646580,USGS-01646750,USGS-01646755,USGS-01646850,USGS-01647500,USGS-01652370,USGS-01652400,USGS-01652430,USGS-01652470,USGS-01652500,USGS-01652507,USGS-01652525&parameter_code=00060&datetime=2026-12-24T00:00:00Z/..&skipGeometry=true&limit=100",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t04",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 2,
+      "usage": {
+        "input_tokens": 10023,
+        "output_tokens": 947,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&state_name=Virginia&county_name=Arlington%20County&limit=1000&skipGeometry=true&properties=id,monitoring_location_name,site_type,agency_code",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?f=json&parameter_code=00060&skipGeometry=true&limit=1000&monitoring_location_id=USGS-01646580,USGS-01646750,USGS-01646755,USGS-01646850,USGS-01647500,USGS-01652370,USGS-01652400,USGS-01652430,USGS-01652470,USGS-01652500,USGS-01652507,USGS-01652525&properties=monitoring_location_id,begin,end,computation_identifier,computation_period_identifier,statistic_id",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t04",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 20179,
+        "output_tokens": 1056,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&state_name=Virginia&county_name=Arlington%20County&limit=1000&skipGeometry=true&properties=id,monitoring_location_name,site_type,agency_code",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?f=json&monitoring_location_id=USGS-01646580,USGS-01646750,USGS-01646755,USGS-01646850,USGS-01647500,USGS-01652370,USGS-01652400,USGS-01652430,USGS-01652470,USGS-01652500,USGS-01652507,USGS-01652525&parameter_code=00060&limit=1000&skipGeometry=true",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01652500,USGS-01646580,USGS-01652507,USGS-01652525,USGS-01646850,USGS-01647500,USGS-01652370&skipGeometry=true&limit=100&properties=monitoring_location_id,parameter_code,time,value,unit_of_measure,approval_status,qualifier",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t05",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 2357,
+        "output_tokens": 209,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2026-11-15",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t05",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 2357,
+        "output_tokens": 210,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2026-11-15",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t05",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 2357,
+        "output_tokens": 207,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2026-11-15",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t06",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9080,
+        "output_tokens": 572,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2026-11-01/2026-11-30&limit=100",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t06",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9080,
+        "output_tokens": 588,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2026-11-01/2026-11-30&limit=100",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t06",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 8195,
+        "output_tokens": 574,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2026-11-01/2026-11-30&limit=100&skipGeometry=true",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t07",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 10,
+      "usage": {
+        "input_tokens": 105145,
+        "output_tokens": 2454,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&limit=10000&skipGeometry=true&properties=time,value,unit_of_measure,approval_status,qualifier",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&limit=10&offset=2185&skipGeometry=true&properties=time,value&sortby=time",
+          "http_status": 400
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&limit=10&skipGeometry=true&properties=time,value,approval_status&sortby=-value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2020-12-31&limit=1000&skipGeometry=true&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2021-01-01/2021-12-31&limit=1000&skipGeometry=true&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2022-01-01/2022-12-31&limit=1000&skipGeometry=true&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2023-01-01/2023-12-31&limit=1000&skipGeometry=true&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2024-01-01/2024-12-31&limit=1000&skipGeometry=true&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2025-01-01/2025-12-31&limit=1000&skipGeometry=true&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&limit=10&offset=2188&skipGeometry=true&properties=time,value",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t07",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 11,
+      "usage": {
+        "input_tokens": 149480,
+        "output_tokens": 2845,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&limit=10000&skipGeometry=true&properties=time,value,approval_status,qualifier",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&skipGeometry=true&properties=time,value&sortby=time&limit=500&offset=0",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&skipGeometry=true&properties=time,value&sortby=time&limit=500&offset=500",
+          "http_status": 400
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&skipGeometry=true&properties=time,value&sortby=time&limit=500&offset=1000",
+          "http_status": 400
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&skipGeometry=true&properties=time,value&sortby=time&limit=500&offset=1500",
+          "http_status": 400
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&skipGeometry=true&properties=time,value&sortby=time&limit=500&offset=2000",
+          "http_status": 400
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2021-05-15/2022-09-26&skipGeometry=true&properties=time,value&sortby=time&limit=500",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2022-09-27/2024-02-08&skipGeometry=true&properties=time,value&sortby=time&limit=500",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2024-02-09/2025-06-22&skipGeometry=true&properties=time,value&sortby=time&limit=500",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2025-06-23/2025-12-31&skipGeometry=true&properties=time,value&sortby=time&limit=500",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&skipGeometry=true&properties=time,value&limit=10&offset=2190",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t07",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 7,
+      "usage": {
+        "input_tokens": 60751,
+        "output_tokens": 1653,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2025-12-31&limit=10000&skipGeometry=true&properties=time,value,unit_of_measure,approval_status",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2020-01-01/2020-12-31&limit=1000&skipGeometry=true&properties=time,value&sortby=time",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2021-01-01/2021-12-31&limit=1000&skipGeometry=true&properties=time,value&sortby=time",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2022-01-01/2022-12-31&limit=1000&skipGeometry=true&properties=time,value&sortby=time",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2023-01-01/2023-12-31&limit=1000&skipGeometry=true&properties=time,value&sortby=time",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2024-01-01/2024-12-31&limit=1000&skipGeometry=true&properties=time,value&sortby=time",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2025-01-01/2025-12-31&limit=1000&skipGeometry=true&properties=time,value&sortby=time",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t08",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 73584,
+        "output_tokens": 727,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections?f=json",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&limit=1000&skipGeometry=true",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&limit=1000&skipGeometry=true&properties=value,time,water_year,qualifier",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t08",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 73687,
+        "output_tokens": 670,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections?f=json",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&limit=1000&skipGeometry=true",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&limit=1000&skipGeometry=true&properties=value,time,water_year,qualifier,peak_since",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t08",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 73563,
+        "output_tokens": 646,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&monitoring_location_id=USGS-01646500&limit=1000&skipGeometry=true",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&limit=1000&skipGeometry=true&properties=value,time,water_year,qualifier&sortby=time",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t09",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 2,
+      "usage": {
+        "input_tokens": 29446,
+        "output_tokens": 315,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&monitoring_location_id=USGS-01646500&water_year=1943",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t09",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 2,
+      "usage": {
+        "input_tokens": 29446,
+        "output_tokens": 352,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&monitoring_location_id=USGS-01646500&water_year=1943",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t09",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 2,
+      "usage": {
+        "input_tokens": 29479,
+        "output_tokens": 362,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections?f=json",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&monitoring_location_id=USGS-01646500&water_year=1943&limit=50",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "condition": "without",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 4,
+      "usage": {
+        "input_tokens": 16583,
+        "output_tokens": 872,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01648000&parameter_code=00060&time=2026-03-19T00:00:00Z/2026-12-31T23:59:59Z&limit=100&properties=time,value,time_series_id,qualifier",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01648000",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?f=json&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "condition": "without",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 8834,
+        "output_tokens": 810,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01648000&parameter_code=00060&datetime=2026-03-19T00:00:00Z/2026-12-31T23:59:59Z&limit=10&sortby=-time&properties=time,value,approval_status,qualifier",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?f=json&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "condition": "without",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 3,
+      "usage": {
+        "input_tokens": 9201,
+        "output_tokens": 725,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?f=json&monitoring_location_id=USGS-01648000&skipGeometry=true&limit=100",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01648000&parameter_code=00060&time=2026-03-19T14:15:00Z/..&limit=10&skipGeometry=true",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t01",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9134,
+        "output_tokens": 331,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t01",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9134,
+        "output_tokens": 327,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t01",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9134,
+        "output_tokens": 325,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9976,
+        "output_tokens": 367,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00010",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9976,
+        "output_tokens": 356,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00010",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t02",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9976,
+        "output_tokens": 371,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00010",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 13277,
+        "output_tokens": 458,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-find-monitoring-location"
+        },
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01652500&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 13285,
+        "output_tokens": 426,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-find-monitoring-location"
+        },
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01652500&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t03",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 13285,
+        "output_tokens": 486,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-find-monitoring-location"
+        },
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01652500&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t04",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 11558,
+        "output_tokens": 686,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-find-monitoring-location"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/combined-metadata/items?f=json&skipGeometry=true&limit=1000&state_name=Virginia&county_name=Arlington%20County&parameter_code=00060&properties=monitoring_location_id,monitoring_location_name,data_type,statistic_id,begin,end",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t04",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 11437,
+        "output_tokens": 550,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-find-monitoring-location"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/combined-metadata/items?f=json&skipGeometry=true&limit=1000&state_name=Virginia&county_name=Arlington%20County&parameter_code=00060&properties=monitoring_location_id,monitoring_location_name,data_type,statistic_id,begin,end",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t04",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 11549,
+        "output_tokens": 650,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-find-monitoring-location"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/combined-metadata/items?f=json&skipGeometry=true&limit=1000&state_name=Virginia&county_name=Arlington%20County&parameter_code=00060&properties=monitoring_location_id,monitoring_location_name,data_type,statistic_id,begin,end",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t05",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 8129,
+        "output_tokens": 283,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-daily-history"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-11-15",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t05",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 8129,
+        "output_tokens": 275,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-daily-history"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-11-15",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t05",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 8129,
+        "output_tokens": 280,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-daily-history"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-11-15",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t06",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 11258,
+        "output_tokens": 579,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-daily-history"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-11-01/2026-11-30&sortby=time&properties=time,value,unit_of_measure,approval_status,qualifier",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t06",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 11279,
+        "output_tokens": 526,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-daily-history"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-11-01/2026-11-30&sortby=time&properties=time,value,approval_status,unit_of_measure,qualifier",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t06",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 10537,
+        "output_tokens": 468,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-daily-history"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=json&skipGeometry=true&limit=1000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-11-01/2026-11-30&sortby=time&properties=time,value,approval_status",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t07",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 6,
+      "usage": {
+        "input_tokens": 42724,
+        "output_tokens": 1603,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-daily-history"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01/2020-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2021-01-01/2021-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2022-01-01/2022-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2023-01-01/2023-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2024-01-01/2024-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2025-01-01/2025-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t07",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 8,
+      "usage": {
+        "input_tokens": 97615,
+        "output_tokens": 2038,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-daily-history"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01/2020-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2021-01-01/2021-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2022-01-01/2022-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2023-01-01/2023-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2024-01-01/2024-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2025-01-01/2025-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=10&offset=2185&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01/2025-12-31&sortby=time&properties=time,value",
+          "http_status": 400
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=10&offset=2185&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01/2025-12-31&properties=time,value",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t07",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 8,
+      "usage": {
+        "input_tokens": 105192,
+        "output_tokens": 2119,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-daily-history"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01/2020-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2021-01-01/2021-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2022-01-01/2022-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2023-01-01/2023-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2024-01-01/2024-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=50000&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2025-01-01/2025-12-31&sortby=time&properties=time,value",
+          "http_status": 200
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=10&offset=2191&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01/2025-12-31&sortby=time&properties=time,value",
+          "http_status": 400
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&skipGeometry=true&limit=10&offset=2191&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01/2025-12-31&properties=time,value",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t08",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 17572,
+        "output_tokens": 431,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-annual-peaks"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&skipGeometry=true&limit=1000&monitoring_location_id=USGS-01646500&parameter_code=00060&properties=time,value,water_year,qualifier,unit_of_measure",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t08",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 17560,
+        "output_tokens": 396,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-annual-peaks"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&skipGeometry=true&limit=1000&monitoring_location_id=USGS-01646500&parameter_code=00060&properties=time,value,water_year,qualifier,unit_of_measure",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t08",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 17369,
+        "output_tokens": 449,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-annual-peaks"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&skipGeometry=true&limit=1000&monitoring_location_id=USGS-01646500&parameter_code=00060&properties=time,water_year,value,unit_of_measure,qualifier",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t09",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 8031,
+        "output_tokens": 379,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-annual-peaks"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060&water_year=1943",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t09",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 8030,
+        "output_tokens": 364,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-annual-peaks"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01646500&parameter_code=00060&water_year=1943",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t09",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 8053,
+        "output_tokens": 358,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-annual-peaks"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks/items?f=json&skipGeometry=true&limit=1000&monitoring_location_id=USGS-01646500&parameter_code=00060&water_year=1943",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "condition": "with",
+      "run": 1,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9230,
+        "output_tokens": 442,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "condition": "with",
+      "run": 2,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9230,
+        "output_tokens": 433,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "task": "t10",
+      "condition": "with",
+      "run": 3,
+      "passed": true,
+      "usgs_api_calls": 1,
+      "usage": {
+        "input_tokens": 9230,
+        "output_tokens": 437,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "tool_calls": [
+        {
+          "tool": "read_skill",
+          "name": "usgs-current-conditions"
+        },
+        {
+          "tool": "http_get",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&skipGeometry=true&monitoring_location_id=USGS-01648000&parameter_code=00060",
+          "http_status": 200
+        }
+      ]
+    }
+  ]
+}

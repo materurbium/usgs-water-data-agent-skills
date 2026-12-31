@@ -66,4 +66,7 @@ def run_agent(adapter, system, task, skills, with_skills=False, max_steps=15, ht
             error = "ran out of steps (%d)" % max_steps
     except Exception as err:
         error = "%s: %s" % (type(err).__name__, err)
-    return {"final_text": final_text, "answer": extract_answer(final_text), "tool_calls": log, "error": error}
+    rec = {"final_text": final_text, "answer": extract_answer(final_text), "tool_calls": log, "error": error}
+    if hasattr(adapter, "usage"):
+        rec["usage"] = dict(adapter.usage)
+    return rec

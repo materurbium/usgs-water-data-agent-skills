@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Same right answers. 40% less work.</title>
+  <desc id="chart-desc">Comparison of Claude Sonnet 5.6 on 10 USGS water data questions across 3 runs each way: 30 of 30 right answers both ways, 82 vs 49 calls to the USGS API (40% fewer with skills), and $2.66 vs $1.87 Claude usage cost (about 30% less with skills).</desc>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+  </style>
+
+  <!-- Card background (clean on both GitHub light and dark themes) -->
+  <rect x="1" y="1" width="798" height="478" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="52" class="sans" font-size="24" font-weight="700" fill="#0F172A" letter-spacing="-0.02em">Same right answers. 40% less work.</text>
+  <text x="40" y="77" class="sans" font-size="14" font-weight="400" fill="#64748B">10 USGS water data questions tested 3 times each, with and without short skill files</text>
+
+  <!-- Legend -->
+  <g transform="translate(40, 100)">
+    <rect x="0" y="0" width="12" height="12" rx="3" fill="#CBD5E1"/>
+    <text x="20" y="10.5" class="sans" font-size="13" font-weight="500" fill="#475569">Without the skills</text>
+
+    <rect x="158" y="0" width="12" height="12" rx="3" fill="#0D9488"/>
+    <text x="178" y="10.5" class="sans" font-size="13" font-weight="600" fill="#0F766E">With the skills</text>
+  </g>
+
+  <!-- Top divider -->
+  <line x1="40" y1="132" x2="760" y2="132" stroke="#F1F5F9" stroke-width="1.5"/>
+
+  <!-- ROW 1: Right answers (30/30 vs 30/30 -> 520px vs 520px) -->
+  <g transform="translate(0, 146)">
+    <text x="40" y="18" class="sans" font-size="15" font-weight="600" fill="#0F172A">Right answers</text>
+    <rect x="696" y="0" width="64" height="24" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="728" y="16" class="sans" font-size="12" font-weight="600" fill="#475569" text-anchor="middle">Tie</text>
+
+    <text x="40" y="48" class="sans" font-size="13" font-weight="400" fill="#64748B">Without</text>
+    <rect x="112" y="35" width="520" height="16" rx="5" fill="#CBD5E1"/>
+    <text x="646" y="48" class="sans" font-size="14" font-weight="600" fill="#475569">30 of 30</text>
+
+    <text x="40" y="73" class="sans" font-size="13" font-weight="600" fill="#0F766E">With</text>
+    <rect x="112" y="60" width="520" height="16" rx="5" fill="#0D9488"/>
+    <text x="646" y="73" class="sans" font-size="14" font-weight="700" fill="#0F766E">30 of 30</text>
+  </g>
+
+  <!-- Row 1-2 divider -->
+  <line x1="40" y1="238" x2="760" y2="238" stroke="#F1F5F9" stroke-width="1.5"/>
+
+  <!-- ROW 2: Calls to the USGS API (82 vs 49 -> 520px vs 311px) -->
+  <g transform="translate(0, 252)">
+    <text x="40" y="18" class="sans" font-size="15" font-weight="600" fill="#0F172A">Calls to the USGS API</text>
+    <rect x="668" y="0" width="92" height="24" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+    <text x="714" y="16" class="sans" font-size="12" font-weight="600" fill="#0F766E" text-anchor="middle">40% fewer</text>
+
+    <text x="40" y="48" class="sans" font-size="13" font-weight="400" fill="#64748B">Without</text>
+    <rect x="112" y="35" width="520" height="16" rx="5" fill="#CBD5E1"/>
+    <text x="646" y="48" class="sans" font-size="14" font-weight="600" fill="#475569">82 calls</text>
+
+    <text x="40" y="73" class="sans" font-size="13" font-weight="600" fill="#0F766E">With</text>
+    <rect x="112" y="60" width="311" height="16" rx="5" fill="#0D9488"/>
+    <text x="437" y="73" class="sans" font-size="14" font-weight="700" fill="#0F766E">49 calls</text>
+  </g>
+
+  <!-- Row 2-3 divider -->
+  <line x1="40" y1="344" x2="760" y2="344" stroke="#F1F5F9" stroke-width="1.5"/>
+
+  <!-- ROW 3: Claude usage cost ($2.66 vs $1.87 -> 520px vs 366px) -->
+  <g transform="translate(0, 358)">
+    <text x="40" y="18" class="sans" font-size="15" font-weight="600" fill="#0F172A">Claude usage cost</text>
+    <rect x="642" y="0" width="118" height="24" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+    <text x="701" y="16" class="sans" font-size="12" font-weight="600" fill="#0F766E" text-anchor="middle">about 30% less</text>
+
+    <text x="40" y="48" class="sans" font-size="13" font-weight="400" fill="#64748B">Without</text>
+    <rect x="112" y="35" width="520" height="16" rx="5" fill="#CBD5E1"/>
+    <text x="646" y="48" class="sans" font-size="14" font-weight="600" fill="#475569">$2.66</text>
+
+    <text x="40" y="73" class="sans" font-size="13" font-weight="600" fill="#0F766E">With</text>
+    <rect x="112" y="60" width="366" height="16" rx="5" fill="#0D9488"/>
+    <text x="492" y="73" class="sans" font-size="14" font-weight="700" fill="#0F766E">$1.87</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="40" y1="444" x2="760" y2="444" stroke="#F1F5F9" stroke-width="1.5"/>
+  <text x="40" y="464" class="sans" font-size="12" font-weight="400" fill="#64748B">Claude Sonnet 5.6  ·  Dec 31, 2026  ·  3 runs of 10 questions each way</text>
+</svg>

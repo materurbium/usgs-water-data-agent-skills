@@ -38,13 +38,18 @@ class OpenAIAdapter:
         self.tools = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
                                                         "parameters": t["parameters"]}} for t in tools]
         self.messages = []
+        self.usage = {"input_tokens": 0, "output_tokens": 0}
 
     def start(self, system, user):
         self.messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
     def step(self):
         body = {"model": self.model, "messages": self.messages, "tools": self.tools}
-        msg = self.post(self.URL, {"authorization": "Bearer " + self.key}, body)["choices"][0]["message"]
+        resp = self.post(self.URL, {"authorization": "Bearer " + self.key}, body)
+        u = resp.get("usage") or {}
+        self.usage["input_tokens"] += u.get("prompt_tokens", 0)
+        self.usage["output_tokens"] += u.get("completion_tokens", 0)
+        msg = resp["choices"][0]["message"]
         self.messages.append(msg)
         calls = []
         for c in msg.get("tool_calls") or []:
@@ -68,6 +73,7 @@ class AnthropicAdapter:
         self.key = api_key or need_key("ANTHROPIC_API_KEY")
         self.tools = [{"name": t["name"], "description": t["description"], "input_schema": t["parameters"]} for t in tools]
         self.system, self.messages = "", []
+        self.usage = {"input_tokens": 0, "output_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
 
     def start(self, system, user):
         self.system = system
@@ -78,6 +84,9 @@ class AnthropicAdapter:
                 "messages": self.messages, "tools": self.tools}
         headers = {"x-api-key": self.key, "anthropic-version": "2023-06-01"}
         resp = self.post(self.URL, headers, body)
+        u = resp.get("usage") or {}
+        for k in self.usage:
+            self.usage[k] += u.get(k, 0)
         self.messages.append({"role": "assistant", "content": resp["content"]})
         text = "".join(b.get("text", "") for b in resp["content"] if b.get("type") == "text")
         calls = [{"id": b["id"], "name": b["name"], "args": b.get("input") or {}}
