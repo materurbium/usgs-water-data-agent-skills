@@ -5,7 +5,7 @@ description: Pull and summarize daily statistics (daily mean, minimum, maximum) 
 
 # Daily values from the USGS Water Data API
 
-Base URL: `https://api.waterdata.usgs.gov/ogcapi/v1`. Collection: `daily`. One feature per site, parameter, statistic and day. You need the full ID (`USGS-01646500`). See usgs-find-monitoring-location if you only have a name or a bare number.
+Base URL: `https://api.waterdata.usgs.gov/ogcapi/v1`. Collection: `daily`. One feature per site, parameter, statistic and day. You need the full ID (`USGS-01646500`). A bare number does not return an error: it returns HTTP 200 with zero rows. If you get no rows for a site you know exists, add the prefix. See usgs-find-monitoring-location if you only have a name or a bare number.
 
 ## The call
 

@@ -5,7 +5,7 @@ description: Look up annual peak streamflow or peak gage height (flood records) 
 
 # Annual peaks at a USGS gauge
 
-Base URL: `https://api.waterdata.usgs.gov/ogcapi/v1`. Collection: `peaks`. It has one row per year for the highest instantaneous reading, from the station's peak-flow record. You need the full ID (`USGS-01646500`, not `01646500`). See usgs-find-monitoring-location.
+Base URL: `https://api.waterdata.usgs.gov/ogcapi/v1`. Collection: `peaks`. It has one row per year for the highest instantaneous reading, from the station's peak-flow record. You need the full ID (`USGS-01646500`, not `01646500`). A bare number does not return an error: it returns HTTP 200 with zero rows. If you get no rows for a site you know exists, add the prefix. See usgs-find-monitoring-location.
 
 ## The call
 
